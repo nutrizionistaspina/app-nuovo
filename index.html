@@ -616,7 +616,9 @@ function scrDiario(){ const d=A.md||(A.md=mNew()), L=mLoad();
 /* «Domande sulle sostituzioni» a risposta multipla (NutriLab 500; pacchetto: sost = {f: ogni quanti giorni, i: [{id, q, o, c, e, t, r}]}).
    Una domanda ogni tanto in Oggi: l'app dice se la risposta è giusta e perché; quelle sbagliate tornano dopo 3 giorni; quando sono
    tutte imparate, un ripasso alla settimana. Nel Piano restano le risposte complete di quelle a cui il paziente ha risposto, e
-   «Una domanda adesso» per chi ne vuole un'altra. Le risposte restano su questo telefono: niente invii. */
+   «Una domanda adesso» per chi ne vuole un'altra. Dalla 501 le risposte arrivano anche al Dottore (tipo «qz»: per ogni domanda
+   tentativi, errori, imparata, primo tentativo giusto, da rivedere; niente testo), per misurare la comprensione del piano.
+   Parte l'ultimo riepilogo, qualche secondo dopo la risposta; se non parte, riprova alla prossima apertura. */
 function qzOn(){ const s=A.P?.sost; return !!(s&&!Array.isArray(s)&&Array.isArray(s.i)&&s.i.length); }
 function qzI(){ return qzOn()?A.P.sost.i.filter(x=>x&&x.id&&x.q&&Array.isArray(x.o)&&x.o.length>1&&x.o[x.c]!=null):[]; }
 function qzF(){ const f=Math.round(+A.P?.sost?.f); return f>=1&&f<=7?f:2; }
@@ -642,24 +644,31 @@ function qzNext(o){ const I=qzI(), td=ymd(new Date()); if(!I.length) return '';
   let d=o.last?qzAdd(o.last,qzF()):td; const re=I.filter(x=>o.a[x.id]?.re).map(x=>o.a[x.id].nx||td).sort()[0];
   if(!I.some(x=>!o.a[x.id]?.n)&&re&&re>d) d=re; return d<td?td:d; }
 function qzAnswer(id,p,ord,w){ const I=qzI(), x=I.find(q=>q.id===id); if(!x||!(p>=0&&p<x.o.length)) return; const o=qzSt(), td=ymd(new Date()), was=I.every(q=>o.a[q.id]?.ok);
-  const r={n:0,ok:0,w:0,...(o.a[id]||{})}, good=p===x.c; r.n++; r.t=td;
+  const r={n:0,ok:0,w:0,...(o.a[id]||{})}, good=p===x.c; if(!r.n) r.f=good?1:0; r.n++; r.t=td;
   if(good){ r.ok=1; r.re=0; r.nx=''; } else { r.w++; r.re=1; r.nx=qzAdd(td,3); }
   o.a[id]=r; o.last=td; o.cur={id,p,d:td,w:w==='piano'?'piano':'oggi',ord:Array.isArray(ord)&&ord.length===x.o.length&&ord.every(i=>i>=0&&i<x.o.length)?ord:null,fin:good&&!was&&I.every(q=>o.a[q.id]?.ok)?1:0};
-  qzSave(o); }
+  qzSave(o); qzSend(); }
+/* al Dottore: l'ultimo riepilogo, solo se è cambiato da quello già partito */
+let qzTm=0;
+function qzSend(){ clearTimeout(qzTm); if(A.P?.demo||!A.P?.tok||!SID()||!qzOn()) return;
+  qzTm=setTimeout(()=>{ const o=qzSt(), s=qzI().filter(x=>o.a[x.id]?.n).map(x=>{ const r=o.a[x.id]; return {i:String(x.id).slice(0,8),n:Math.min(999,r.n|0),w:Math.min(999,r.w|0),k:r.ok?1:0,f:r.f===0||r.f===1?r.f:null,r:r.re?1:0}; });
+    if(!s.length) return; const k='nlp_qzsent_'+SID(), h=JSON.stringify(s); if(LS.get(k)===h) return;
+    rpc('nl_app_data_add',{p_id:SID(),p_tok:A.P.tok,p_kind:'qz',p_payload:{d:ymd(new Date()),s}}).then(()=>LS.set(k,h)).catch(()=>{}); },4000); }
+const qzWho=()=>A.P?.demo?'Nell’esempio le risposte restano qui.':'Le risposte arrivano anche al Dottore: gli servono per capire cosa spiegare meglio.';
 function qzDone(){ const o=qzSt(); if(o.cur&&!o.cur.x){ o.cur.x=1; qzSave(o); } }
 function qzDots(o){ const I=qzI(), n=I.filter(x=>o.a[x.id]?.ok).length;
   return `<div class="qzp"><span class="qzd" aria-hidden="true">${I.map(x=>{ const r=o.a[x.id]; return `<i class="${r?.ok&&!r?.re?'ok':r?.n?'mid':''}"></i>`; }).join('')}</span><small>${n===I.length?'Hai imparato tutte le sostituzioni':`Hai imparato ${n} ${n===1?'sostituzione':'sostituzioni'} su ${I.length}`}</small></div>`; }
 const qzWrap=(w,cls,inner)=>w==='oggi'?`<section class="card qzc ${cls}" id="qz-oggi" aria-label="Domanda sulle sostituzioni">${inner}</section>`:`<div class="qzin qzc ${cls}" id="qz-piano">${inner}</div>`;
 function qzQHTML(x,o,w){ const r=o.a[x.id]||{}, ord=qzOrd(x,r.n||0), eb=r.re?'Ci riproviamo':r.ok?'Ripasso':w==='oggi'?'Domanda sulle sostituzioni':'';
   return qzWrap(w,'',`${eb?`<div class="eyebrow">${eb}</div>`:''}<h2 class="qzq">${qzT(x.q)}</h2>
-   <div class="qzo" role="group" aria-label="Risposte">${ord.map(i=>`<button class="qzb" data-qzo="${i}" data-qzid="${esc(x.id)}" data-qzord="${ord.join(',')}" data-qzw="${w}">${qzT(x.o[i])}</button>`).join('')}</div>${w==='oggi'?qzDots(o):''}`); }
+   <div class="qzo" role="group" aria-label="Risposte">${ord.map(i=>`<button class="qzb" data-qzo="${i}" data-qzid="${esc(x.id)}" data-qzord="${ord.join(',')}" data-qzw="${w}">${qzT(x.o[i])}</button>`).join('')}</div>${w==='oggi'?qzDots(o):''}${w==='oggi'&&!Object.keys(o.a).length?`<p class="small muted qzwho">${qzWho()}</p>`:''}`); }
 function qzRHTML(x,o,w){ const c=o.cur, good=c.p===x.c, ord=Array.isArray(c.ord)?c.ord:x.o.map((_,i)=>i), more=w==='piano'&&qzPick(o,true);
   return qzWrap(w,good?'qzok':'qzno',`${w==='oggi'?'<div class="eyebrow">Domanda sulle sostituzioni</div>':''}<h2 class="qzq">${qzT(x.q)}</h2>
    <ul class="qzr">${ord.map(i=>`<li class="${i===x.c?'ok':i===c.p?'no':''}"><span class="qzm" aria-hidden="true">${i===x.c?'✓':i===c.p?'✗':''}</span><span class="qzt">${i===x.c?'<span class="qzsr">Risposta giusta: </span>':''}${qzT(x.o[i])}</span>${i===c.p?'<small>la tua risposta</small>':''}</li>`).join('')}</ul>
    <p class="qzv"><b>${good?'Giusto!':'Non proprio.'}</b> ${qzT(x.e||'')}</p>${good?'':'<p class="small muted">Te la riproponiamo tra qualche giorno.</p>'}${c.fin?'<p class="qzall">🧠 Hai imparato tutte le sostituzioni!</p>':''}
    ${qzDots(o)}<div class="row"><button class="btn sm primary" data-qzok>Ho capito</button>${more?'<button class="btn sm" data-qznext>Un’altra domanda</button>':''}</div>`); }
 /* Oggi: la domanda del giorno, quando tocca, o la risposta appena data */
-function qzCard(){ const I=qzI(); if(!I.length) return ''; const o=qzSt(), td=ymd(new Date());
+function qzCard(){ const I=qzI(); if(!I.length) return ''; const o=qzSt(), td=ymd(new Date()); if(!A.qzSync){ A.qzSync=1; qzSend(); }
   if(o.cur&&o.cur.d===td&&!o.cur.x&&o.cur.w!=='piano'){ const x=I.find(q=>q.id===o.cur.id); if(x) return qzRHTML(x,o,'oggi'); }
   const x=qzPick(o,false); return x?qzQHTML(x,o,'oggi'):''; }
 /* Piano: a che punto sei, «Una domanda adesso» e le risposte complete di quelle a cui hai risposto */
@@ -670,7 +679,7 @@ function qzRef(){ const I=qzI(); if(!I.length) return ''; const o=qzSt(), td=ymd
   const info=due?'C’è una domanda per te in Oggi.':nd&&nd>td?`Prossima domanda: ${fd(nd)}.`:'';
   return `<section class="card tight sostc qzref" id="sost"><span class="eyebrow" style="padding-top:10px">Domande sulle sostituzioni</span>
    ${play||`${qzDots(o)}${info?`<p class="small muted">${info}</p>`:''}<div class="row"><button class="btn sm" data-qznow>Una domanda adesso</button></div>`}
-   ${seen.length?`<p class="small muted qzrh">Le risposte complete${seen.length<I.length?' (le altre compaiono quando rispondi)':''}</p>${seen.map(x=>`<details class="tip2"><summary>${qzT(x.t||x.q)}</summary><p class="small sosta">${qzT(x.r||x.e||'')}</p></details>`).join('')}`:'<p class="small muted qzrh">Qui restano le risposte complete delle domande a cui rispondi, da riguardare quando fai la spesa.</p>'}</section>`; }
+   ${seen.length?`<p class="small muted qzrh">Le risposte complete${seen.length<I.length?' (le altre compaiono quando rispondi)':''}</p>${seen.map(x=>`<details class="tip2"><summary>${qzT(x.t||x.q)}</summary><p class="small sosta">${qzT(x.r||x.e||'')}</p></details>`).join('')}`:'<p class="small muted qzrh">Qui restano le risposte complete delle domande a cui rispondi, da riguardare quando fai la spesa.</p>'}<p class="small muted qzwho">${qzWho()}</p></section>`; }
 /* «Domande sulle sostituzioni» (19/12/2026): le prepara NutriLab con le grammature del piano (pacchetto della 499: sost = [[domanda, risposta], …]). */
 function sostCard(){ if(qzOn()) return qzRef(); const L=(Array.isArray(A.P.sost)?A.P.sost:[]).filter(x=>Array.isArray(x)&&x[0]&&x[1]); if(!L.length) return '';
   return `<section class="card tight sostc" id="sost"><span class="eyebrow" style="padding-top:10px">Domande sulle sostituzioni</span>${L.map(([q,a])=>`<details class="tip2"><summary>${esc(q)}</summary><p class="small sosta">${esc(a)}</p></details>`).join('')}</section>`; }
