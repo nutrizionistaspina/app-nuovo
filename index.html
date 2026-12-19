@@ -228,6 +228,7 @@ html[data-th][data-theme="dark"]{--brand:var(--thbd);--bg:color-mix(in srgb,var(
 .ldonly{padding-bottom:40px}
 .socrow{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}.socb{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:1px solid var(--line,#dfe5df);color:inherit;text-decoration:none;font-weight:600;font-size:14px}.socb svg{flex:none}
 #nlpq{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:60;background:#1B2A22;color:#fff;border-radius:12px;padding:9px 12px;font-size:13.5px;line-height:1.35;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.sosta{white-space:pre-line;margin:0 0 12px}.fpweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;align-items:end}.fpcol{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;border-radius:10px}.fpcol.td{background:var(--surface-2)}.fpcol small{font-size:12.5px;color:var(--muted);font-weight:700}.fpdots{display:flex;flex-direction:column-reverse;align-items:center;gap:3px;min-height:44px}.fpdot{display:block;border-radius:50%;background:var(--sun)}.fpdot.poco{width:8px;height:8px}.fpdot.por{width:12px;height:12px}.fpdot.tanto{width:18px;height:18px}.fpbar{position:relative;height:10px;flex:none;border-radius:999px;background:var(--surface-2);margin:6px 0 2px}.fphb .fpbar{flex:1;min-width:70px}.fpbar span{position:absolute;left:0;top:0;bottom:0;border-radius:999px;background:var(--ok)}.fpbar.over span{background:var(--warn)}.fpbar i{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink);opacity:.55;border-radius:2px}.fphb{display:flex;align-items:center;gap:8px;flex:1;max-width:55%}.fphb b{min-width:2.2em;text-align:right}.fpwarn{border-left:4px solid var(--warn)}.fpok{border-left:4px solid var(--ok)}.fpsum{background:var(--surface-2);border-radius:14px;padding:10px 12px}.fpsum p{margin:4px 0}
 </style>
 
 <div id="root"></div>
@@ -250,7 +251,7 @@ const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const addDays=(n)=>{ const d=new Date(); d.setDate(d.getDate()+n); return ymd(d); };
 
 /* ---- esempio dichiarato: persona inventata, valori plausibili */
-const DEMO={soc:{ig:'https://www.instagram.com/dottor_spina/',fb:'https://www.facebook.com/101087928928009',th:'https://www.threads.net/@dottor_spina'},v:1,demo:1,mind:1,bk:{demo:1,tipi:['supporto','orientamento']},hd:{sc:''},gen:ymd(new Date()),st:{n:'Dott. Federico Spina',ph:'+39 351 879 7908',web:'https://nutrizionistaspina.it'},
+const DEMO={soc:{ig:'https://www.instagram.com/dottor_spina/',fb:'https://www.facebook.com/101087928928009',th:'https://www.threads.net/@dottor_spina'},v:1,demo:1,mind:1,fp:{m:2},sost:[["Posso cambiare la pasta con un altro cereale?", "Sì, alla pari, sempre pesati a crudo: al posto di 70 g di pasta puoi usare 70 g di riso, farro, orzo, couscous o quinoa.\nPasta fresca: 105 g.\nGnocchi di patate: 140 g."], ["E con il pane o le patate?", "Pane: 90 g, circa un terzo in più della pasta.\nCrackers, gallette o fette biscottate: 45 g, la metà del pane.\nPatate: 280 g. Contano come la pasta, non come una verdura."], ["Posso mangiare i legumi al posto della carne o del pesce?", "Sì: una porzione di legumi è 50 g secchi, cioè circa 150 g cotti o in scatola (scolati).\nTofu o tempeh: 100 g."], ["Cereali e legumi si possono scambiare?", "Non proprio alla pari: a parità di peso, i legumi secchi hanno circa un terzo di carboidrati in meno e una volta e mezza le proteine della pasta, con un'energia simile.\nPiatto unico (pasta e ceci, riso e piselli…): metà della tua pasta, 35 g, più una porzione di legumi, 50 g secchi o 150 g cotti. In quel pasto niente secondo.\nPasta di legumi al posto della pasta: stessa quantità, 70 g."], ["Voglio due secondi nello stesso pasto: come faccio?", "Dividi la porzione: con due secondi metà di ciascuno, con tre un terzo.\nPer esempio, al posto di 150 g di merluzzo o nasello: 75 g di merluzzo o nasello e 60 g di petto di pollo."], ["Le verdure si possono cambiare tra loro?", "Sì, alla pari, stesso peso. Patate, mais e legumi non contano come verdura."], ["La frutta si può cambiare?", "Sì: mele, pere, kiwi, frutti di bosco, ananas e mandarini alla pari, 150 g.\nBanana, uva, cachi, mango e papaya sono più zuccherini: circa due terzi, 100 g."], ["Al posto dell'olio cosa posso usare?", "La tua porzione di olio è 10 g, un cucchiaio. Ogni cucchiaio di olio (10 g) vale:\n12 g di burro · 15-20 g di frutta secca o semi · 15 g di crema 100% frutta secca · 60 g di avocado · 60 g di olive verdi o 40-50 g di nere · 20 g di pesto.\nPuoi anche dividerla: metà olio e metà frutta secca."], ["Non trovo un alimento del piano: cosa faccio?", "Prima guarda le alternative con ⇄: sono già calcolate per te.\nAltrimenti scegli un alimento dello stesso gruppo, alla stessa grammatura: pesce con pesce, carne bianca con carne bianca, formaggio fresco con formaggio fresco, frutta con frutta. Cerca di tenere uguale quante volte a settimana compare ogni gruppo."], ["Ho mangiato fuori programma: devo recuperare?", "No: non saltare il pasto dopo e non compensare il giorno dopo. Riprendi dal pasto successivo, come da piano.\nSe vuoi, annotalo in «Fuori programma», nella sezione Io: resta solo sul tuo telefono."]],bk:{demo:1,tipi:['supporto','orientamento']},hd:{sc:''},gen:ymd(new Date()),st:{n:'Dott. Federico Spina',ph:'+39 351 879 7908',web:'https://nutrizionistaspina.it'},
  pz:{n:'Martina',full:'Martina (esempio)'},
  ap:[{s:addDays(9)+'T17:00',t:'Incontro di supporto',dur:40,sd:'Pisa',str:'Centro Le Mura',ind:'Via Emanuele Filiberto 5, 56127 Pisa',on:0},
      {s:addDays(37)+'T16:20',t:'Valutazione della composizione corporea',dur:20,sd:'Online',str:'',ind:'',on:1}],
@@ -610,6 +611,105 @@ function scrDiario(){ const d=A.md||(A.md=mNew()), L=mLoad();
    <section class="card"><h2>Ultimi 7 giorni</h2>${W.length?`<p class="small">Pasti annotati: <b>${W.length}</b> · fame prima in media <b>${avg(W.filter(e=>e.pre!=null).map(e=>e.pre))}</b> · dopo <b>${avg(W.filter(e=>e.post!=null).map(e=>e.post))}</b> · davanti a uno schermo <b>${W.filter(e=>e.scr).length}</b></p>
      ${W.slice(-8).reverse().map(e=>`<div class="dline"><span>${esc(new Date(e.at).toLocaleDateString('it-IT',{weekday:'short',day:'numeric'}))} · ${esc((MMEAL.find(x=>x[0]===e.m)||['',''])[1])}${e.emo.length?` · ${esc(e.emo.join(', '))}`:''}</span><b>${e.pre??'–'} → ${e.post??'–'}</b></div>${e.ph?`<img class="phthumb" data-phk="${esc(e.ph)}" alt="Foto del pasto">`:''}`).join('')}`:'<p class="small muted">Ancora nessun pasto annotato.</p>'}</section>
    <section class="card"><h2>Invia al Dottore</h2>${A.P.demo?'<p class="small muted">Nell\'esempio l\'invio non è attivo.</p>':L.some(e=>!e.sent)?`<p class="small">${MS.busy?'Invio in corso…':`${L.filter(e=>!e.sent).length} ${L.filter(e=>!e.sent).length===1?'pasto da inviare':'pasti da inviare'}: partono da soli, cifrati, appena c'è la rete. Solo il Dottore può leggerli.`}</p>${MS.busy?'':`<div class="row"><button class="btn${MS.err?' primary':''}" id="msend">Invia ora</button></div>`}${A.mout?`<p class="small">L'invio diretto non è riuscito: puoi mandarli con WhatsApp.</p><div class="row"><a class="btn primary" href="${wa(A.mout)}" target="_blank" rel="noopener" id="mwa">Apri WhatsApp</a><button class="btn" id="mcopy">Copia il messaggio</button></div><textarea class="code" readonly aria-label="Messaggio da inviare">${esc(A.mout)}</textarea>`:''}`:'<p class="small muted">Tutto inviato al Dottore: arriva da solo, non serve mandare altro.</p>'}</section>`; }
+/* «Domande sulle sostituzioni» (19/12/2026): le prepara NutriLab con le grammature del piano (pacchetto: sost = [[domanda, risposta], …]). */
+function sostCard(){ const L=(A.P.sost||[]).filter(x=>Array.isArray(x)&&x[0]&&x[1]); if(!L.length) return '';
+  return `<section class="card tight sostc" id="sost"><span class="eyebrow" style="padding-top:10px">Domande sulle sostituzioni</span>${L.map(([q,a])=>`<details class="tip2"><summary>${esc(q)}</summary><p class="small sosta">${esc(a)}</p></details>`).join('')}</section>`; }
+/* «Fuori programma» (19/12/2026): diario privato dei pasti fuori dal piano. Lo attiva il Dottore per il singolo paziente
+   (pacchetto: fp = {m: margine a settimana}). Quello che il paziente segna resta solo su questo telefono e non parte mai:
+   niente invii, niente check-in, niente assistente. Si cancella con «Cancella tutto» o con «Usa un altro codice di accesso». */
+function fpOn(){ return !!(A.P&&A.P.fp); }
+function fpKey(){ if(A.P?.demo) return 'nlp_fp_demo'; const k='nlp_fp_'+PID();
+  /* dal codice lungo al codice breve dell'app: i dati seguono il paziente */
+  try{ if(localStorage.getItem(k)==null){ const o='nlp_fp_p'+h32(norm(A.P?.pz?.full||'')+'|'+(A.P?.pz?.cf||'')), v=o!==k?localStorage.getItem(o):null; if(v!=null){ localStorage.setItem(k,v); localStorage.removeItem(o); } } }catch(e){}
+  return k; }
+function fpLoad(){ try{ const o=JSON.parse(LS.get(fpKey())||'{}')||{}; return {e:Array.isArray(o.e)?o.e:[],se:Array.isArray(o.se)?o.se:[]}; }catch(e){ return {e:[],se:[]}; } }
+function fpSave(o){ LS.set(fpKey(),JSON.stringify({e:(o.e||[]).slice(-400),se:(o.se||[]).slice(-3)})); }
+function fpM(){ const m=Math.round(+A.P?.fp?.m); return m>=1&&m<=7?m:2; }
+const FP_COSA=[['dolci','Dolci'],['salato','Salato o snack'],['pizza','Pizza o panino'],['alcol','Alcol'],['bibite','Bibite zuccherate'],['cereali','Pane o pasta in più'],['formaggi','Formaggi o salumi'],['fritti','Fritti'],['altro','Altro']];
+const FP_Q=[['poco','Poco',0.5],['por','Una porzione',1],['tanto','Tanto',2]];
+const FP_COME=[['gusto','L’ho scelto e me lo sono gustato'],['cap','È capitato'],['stop','Non riuscivo a fermarmi']];
+const FP_WHY=[['festa','Festa o cena fuori'],['salto','Pasto saltato o troppo lontano'],['mano','Cibo a portata di mano'],['voglia','Voglia di qualcosa di buono'],['stress','Stanchezza o stress'],['weekend','Weekend o vacanza'],['fame','Avevo molta fame']];
+const FP_SE={festa:'Se vado a una festa o a cena fuori, allora scelgo prima che cosa mangiare e me lo gusto, senza bis.',salto:'Se so che salterò un pasto o mangerò tardi, allora porto con me uno spuntino del piano.',mano:'Se ho cibi tentatori a portata di mano, allora li tengo fuori dalla vista.',voglia:'Se ho voglia di qualcosa di buono, allora lo programmo: lo metto nel piatto e lo mangio a tavola, con calma.',stress:'Se la stanchezza o lo stress si fanno sentire, allora prima di aprire il frigo faccio una pausa di cinque minuti: acqua, due passi, tre respiri.',weekend:'Se arriva il weekend, allora decido prima un momento libero e per il resto seguo il piano.',fame:'Se arrivo al pasto con molta fame, allora comincio dalla verdura e mangio più lentamente.'};
+const FP_GG=['lunedì','martedì','mercoledì','giovedì','venerdì','sabato','domenica'];
+function fpNew(){ const h=new Date().getHours(); return {w:'oggi',d:ymd(new Date()),m:h<10?'col':h<15?'pra':h<19?'spu':'cen',c:[],q:'',h:'',emo:[],y:[],n:''}; }
+const fpW=e=>(FP_Q.find(x=>x[0]===e.q)||[0,0,1])[2];
+const fpDay=d=>new Date(d+'T12:00:00');
+function fpWeek(L,mon){ return L.filter(e=>gmMon(fpDay(e.d))===mon); }
+function fpScore(L){ return L.reduce((s,e)=>s+fpW(e),0); }
+function fpMons(n){ const out=[], x=fpDay(gmMon(new Date())); for(let i=0;i<n;i++){ const d=new Date(x); d.setDate(d.getDate()-7*i); out.push(ymd(d)); } return out; }
+const fpNum=v=>String(Math.round(v*10)/10).replace('.',',');
+function fpTop(L,f,lab,n){ const c={}; for(const e of L) for(const k of [].concat(f(e)||[])) c[k]=(c[k]||0)+1; return Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,n||2).filter(x=>x[1]>=2).map(([k,v])=>`${lab(k)} (${v})`); }
+function fpPatterns(L){ if(L.length<3) return '';
+  const a=fpTop(L,e=>e.m,k=>(MMEAL.find(x=>x[0]===k)||['',k])[1].toLowerCase()), b=fpTop(L,e=>(fpDay(e.d).getDay()+6)%7,k=>FP_GG[+k]), c=fpTop(L,e=>e.y,k=>(FP_WHY.find(x=>x[0]===k)||['',k])[1].toLowerCase());
+  const p=[a.length?'momento: '+a.join(', '):'',b.length?'giorno: '+b.join(', '):'',c.length?'perché: '+c.join(', '):''].filter(Boolean);
+  return p.length?`<p class="small"><b>Succede soprattutto</b> · ${esc(p.join(' · '))}</p>`:''; }
+function fpBar(s,m){ const top=Math.max(m*2,s,1), w=Math.min(100,s/top*100), t=m/top*100;
+  return `<div class="fpbar${s>m?' over':''}" role="img" aria-label="${fpNum(s)} su un margine di ${m}"><span style="width:${w}%"></span><i style="left:${t}%"></i></div>`; }
+function fpWeekHTML(o){ const m=fpM(), mon=gmMon(new Date()), W=fpWeek(o.e,mon), s=fpScore(W), td=(new Date().getDay()+6)%7;
+  const cols=FP_GG.map((g,i)=>{ const d=fpDay(mon); d.setDate(d.getDate()+i); const k=ymd(d), E=W.filter(e=>e.d===k);
+    return `<div class="fpcol${i===td?' td':''}"><div class="fpdots">${E.map(e=>`<span class="fpdot ${esc(e.q||'por')}" title="${esc((FP_Q.find(x=>x[0]===e.q)||['',''])[1])}"></span>`).join('')}</div><small>${g.slice(0,1).toUpperCase()}</small></div>`; }).join('');
+  const msg=!W.length?'Nessun fuori programma questa settimana.':s<m?'Sei dentro il tuo margine: va bene così.':s===m?'Hai raggiunto il margine della settimana.':'Questa settimana sei oltre il tuo margine.';
+  return `<section class="card"><h2>Questa settimana</h2><div class="fpweek" role="img" aria-label="Fuori programma di questa settimana, giorno per giorno">${cols}</div>${fpBar(s,m)}<p class="small"><b>${esc(msg)}</b>${W.length?` · ${W.length} fuori programma${s!==W.length?` (${W.length===1?'conta':'contano'} ${fpNum(s)})`:''}`:''}</p><p class="small muted">Il tuo margine è di ${m} a settimana: poco conta mezzo, tanto conta doppio. Resta solo su questo telefono: il Dottore non lo vede.</p></section>`; }
+function fpAlerts(o){ const m=fpM(), [c,p1,p2]=fpMons(3).map(x=>fpScore(fpWeek(o.e,x))), out=[];
+  if((c>m&&p1>m)||(p1>m&&p2>m)){ const from=fpDay(fpMons(4)[3]).getTime(), L=o.e.filter(e=>fpDay(e.d).getTime()>=from);
+    out.push(`<section class="card fpwarn"><p><b>Nelle ultime due settimane i fuori programma sono stati più del tuo margine: è il momento in cui i risultati rallentano.</b></p>${fpPatterns(L)}<p class="small muted">Un «se… allora…» qui sotto può aiutarti a prepararti per la prossima volta.</p></section>`); }
+  const from=Date.now()-28*864e5, n=o.e.filter(e=>e.h==='stop'&&fpDay(e.d).getTime()>=from).length;
+  if(n>=3) out.push(`<section class="card fpwarn"><p class="small">Nelle ultime settimane ti è capitato più volte di non riuscire a fermarti. Se ti va, parlane alla prossima visita: ci si può lavorare insieme.</p></section>`);
+  return out.join(''); }
+const fpTags=(L,sel,attr,multi)=>`<div class="tags">${L.map(([k,l])=>`<button type="button" aria-pressed="${multi?sel.includes(k):sel===k}" data-${attr}="${esc(k)}">${esc(l)}</button>`).join('')}</div>`;
+function fpFormHTML(){ const d=A.fpd||(A.fpd=fpNew()), min=addDays(-60), max=ymd(new Date());
+  return `<section class="card"><h2>Segna un fuori programma</h2><p class="ciq">Quando</p>${fpTags([['oggi','Oggi'],['ieri','Ieri'],['altro','Un altro giorno']],d.w,'fpwh')}${d.w==='altro'?`<label class="small muted" for="fpdate">Il giorno</label><input class="mnote" type="date" id="fpdate" min="${min}" max="${max}" value="${esc(d.d)}">`:''}
+    <div style="margin-top:8px">${fpTags(MMEAL,d.m,'fpme')}</div>
+    <p class="ciq">Che cosa</p>${fpTags(FP_COSA,d.c,'fpc',1)}
+    <p class="ciq">Quanto</p>${fpTags(FP_Q,d.q,'fpq')}
+    <p class="ciq">Come è andata</p>${fpTags(FP_COME,d.h,'fph')}
+    <p class="ciq">Come ti sentivi prima</p>${fpTags(MEMO.map(e=>[e,e]),d.emo,'fpe',1)}
+    <p class="ciq">Perché è successo</p>${fpTags(FP_WHY,d.y,'fpy',1)}
+    <label class="small muted" for="fpnote" style="margin-top:6px">Una nota, se vuoi</label><input class="mnote" id="fpnote" maxlength="160" value="${esc(d.n)}" placeholder="es. aperitivo con i colleghi">
+    <div class="row"><button class="btn primary" id="fpsave"${d.q?'':' disabled'}>Salva</button></div>${d.q?'':'<p class="small muted">Per salvare scegli almeno «Quanto».</p>'}</section>`; }
+function fpOkHTML(o){ const e=A.fpok, k=(e?.y||[]).find(x=>FP_SE[x])||'', se=A.fpse!=null?A.fpse:(FP_SE[k]||'');
+  return `<section class="card fpok"><h2>Fatto, è segnato</h2><p class="small">Non serve recuperare: riprendi dal pasto successivo, come da piano.</p>${e?.h==='stop'?'<p class="small">Capita. Se succede spesso, parlane alla prossima visita: ci si può lavorare insieme.</p>':''}
+    <p class="ciq">Un «se… allora…» per la prossima volta</p><textarea class="mnote" id="fpse" rows="3" maxlength="240" placeholder="Se… allora…">${esc(se)}</textarea>
+    <div class="row"><button class="btn primary" id="fpsek"${o.se.length>=3?' disabled':''}>Lo tengo</button><button class="btn ghost" id="fpnew">Segna un altro</button></div>${o.se.length>=3?'<p class="small muted">Ne hai già tre: togline uno qui sotto per aggiungerne un altro.</p>':''}</section>`; }
+function fpMineHTML(o){ if(!o.se.length) return '';
+  return `<section class="card"><h2>I miei «se… allora…»</h2>${o.se.map((x,i)=>`<div class="dline"><span>${esc(x)}</span><button class="btn sm ghost" data-fpsex="${i}" aria-label="Togli">✕</button></div>`).join('')}</section>`; }
+function fpHistHTML(o){ if(!o.e.length) return ''; const m=fpM(), M=fpMons(4).reverse(), from=fpDay(M[0]).getTime(), L=o.e.filter(e=>fpDay(e.d).getTime()>=from);
+  const bars=M.map(x=>{ const s=fpScore(fpWeek(o.e,x)); const d=fpDay(x); return `<div class="dline"><span>dal ${esc(d.toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</span><span class="fphb">${fpBar(s,m)}<b>${fpNum(s)}</b></span></div>`; }).join('');
+  const last=[...o.e].sort((a,b)=>(b.d+b.at).localeCompare(a.d+a.at)).slice(0,8);
+  return `<section class="card"><h2>Le ultime 4 settimane</h2>${bars}${fpPatterns(L)}</section>
+   <section class="card"><h2>Ultimi fuori programma</h2>${last.map(e=>`<div class="dline"><span>${esc(fpDay(e.d).toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'}))} · ${esc((MMEAL.find(x=>x[0]===e.m)||['',''])[1])}${(e.c||[]).length?' · '+esc(e.c.map(k=>(FP_COSA.find(x=>x[0]===k)||['',k])[1].toLowerCase()).join(', ')):''} · ${esc(((FP_Q.find(x=>x[0]===e.q)||['',''])[1]).toLowerCase())}</span><button class="btn sm ghost" data-fpdel="${esc(e.id)}" aria-label="Elimina">✕</button></div>`).join('')}</section>`; }
+function fpSumHTML(o){ const m=fpM(), M=fpMons(4).reverse(), from=fpDay(M[0]).getTime(), L=o.e.filter(e=>fpDay(e.d).getTime()>=from), st=L.filter(e=>e.h==='stop').length, gu=L.filter(e=>e.h==='gusto').length;
+  return `<div class="fpsum"><p class="small"><b>Riepilogo delle ultime 4 settimane</b> (margine ${m} a settimana)</p><p class="small">Per settimana: ${M.map(x=>fpNum(fpScore(fpWeek(o.e,x)))).join(' · ')}</p>${fpPatterns(L)}<p class="small">Scelti e gustati: ${gu} · non riuscivo a fermarmi: ${st}</p><p class="small muted">Resta su questo telefono: puoi mostrarlo al Dottore alla visita, se vuoi.</p></div>`; }
+function scrFp(){ const o=fpLoad();
+  return `${head(`<div><div class="eyebrow">Solo per te</div><h1>Fuori programma</h1></div>`)}
+    ${o.e.length?'':`<section class="card"><p class="small">Segna qui quando mangi fuori dal piano: ti aiuta a vedere quando succede e perché. Un fuori programma ogni tanto fa parte del percorso: il tuo margine è di ${fpM()} a settimana.</p></section>`}
+    ${fpWeekHTML(o)}${fpAlerts(o)}${A.fpok?fpOkHTML(o):fpFormHTML()}${fpMineHTML(o)}${fpHistHTML(o)}
+    <section class="card"><h2>I tuoi dati</h2><p class="small">Quello che segni qui resta solo su questo telefono: non parte verso lo studio, nemmeno con i check-in o con l'assistente.</p>${A.fpsum?fpSumHTML(o):''}<div class="row">${o.e.length?`<button class="btn" id="fpsum">${A.fpsum?'Nascondi il riepilogo':'Mostra un riepilogo per la visita'}</button>`:''}${o.e.length||o.se.length?`<button class="btn ghost" id="fpclr">${A.fpArm?'Tocca di nuovo per cancellare tutto':'Cancella tutto'}</button>`:''}</div></section>`; }
+document.addEventListener('click',e=>{ const t=e.target.closest('button'); if(!t||!A.P||A.tab!=='fp') return; const ds=t.dataset; const y=window.scrollY;
+  if(A.fpArm&&t.id!=='fpclr') A.fpArm=0;
+  const re=()=>{ render(); window.scrollTo(0,y); };
+  const d=(A.fpd||=fpNew()), tog=(k,v)=>{ d[k]=d[k].includes(v)?d[k].filter(x=>x!==v):[...d[k],v]; };
+  if(ds.fpwh){ d.w=ds.fpwh; if(d.w==='oggi') d.d=ymd(new Date()); else if(d.w==='ieri') d.d=addDays(-1); re(); return; }
+  if(ds.fpme){ d.m=ds.fpme; re(); return; }
+  if(ds.fpc){ tog('c',ds.fpc); re(); return; }
+  if(ds.fpq){ d.q=d.q===ds.fpq?'':ds.fpq; re(); return; }
+  if(ds.fph){ d.h=d.h===ds.fph?'':ds.fph; re(); return; }
+  if(ds.fpe){ tog('emo',ds.fpe); re(); return; }
+  if(ds.fpy){ tog('y',ds.fpy); re(); return; }
+  if(t.id==='fpsave'){ if(!d.q) return; const o=fpLoad(), n=($('#fpnote')?.value||'').trim().slice(0,160), dd=/^\d{4}-\d{2}-\d{2}$/.test(d.d)&&d.d<=ymd(new Date())?d.d:ymd(new Date());
+    const x={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),at:new Date().toISOString(),d:dd,m:d.m,c:d.c,q:d.q,h:d.h,emo:d.emo,y:d.y,n};
+    o.e.push(x); fpSave(o); A.fpok=x; A.fpse=null; A.fpd=fpNew(); A.fpArm=0; render(); window.scrollTo(0,0); return; }
+  if(t.id==='fpsek'){ const o=fpLoad(), v=($('#fpse')?.value||'').trim().slice(0,240); if(v&&o.se.length<3&&!o.se.includes(v)){ o.se.push(v); fpSave(o); } A.fpok=null; A.fpse=null; re(); return; }
+  if(t.id==='fpnew'){ A.fpok=null; A.fpse=null; re(); return; }
+  if(ds.fpsex!=null){ const o=fpLoad(); o.se.splice(+ds.fpsex,1); fpSave(o); re(); return; }
+  if(ds.fpdel){ const o=fpLoad(); o.e=o.e.filter(x=>x.id!==ds.fpdel); fpSave(o); if(A.fpok?.id===ds.fpdel) A.fpok=null; re(); return; }
+  if(t.id==='fpsum'){ A.fpsum=!A.fpsum; re(); return; }
+  if(t.id==='fpclr'){ if(!A.fpArm){ A.fpArm=1; re(); return; } A.fpArm=0; A.fpsum=0; A.fpok=null; LS.del(fpKey()); re(); return; }
+});
+document.addEventListener('input',e=>{ const t=e.target; if(!A.P||A.tab!=='fp') return; const d=(A.fpd||=fpNew());
+  if(t.id==='fpnote') d.n=t.value.slice(0,160);
+  if(t.id==='fpdate'&&/^\d{4}-\d{2}-\d{2}$/.test(t.value)) d.d=t.value;
+  if(t.id==='fpse') A.fpse=t.value.slice(0,240); });
 function newsCard(){ const L=(A.P.news||[]).filter(n=>/^https?:\/\//.test(n.u||'')); if(!L.length) return ''; return `<section class="card"><span class="eyebrow">Da leggere</span>${L.map(n=>`<a class="mat" href="${esc(n.u)}" target="_blank" rel="noopener"><span class="matic" aria-hidden="true">↗</span><span><b>${esc(n.t)}</b>${n.d?`<span class="small muted">${esc(n.d)}</span>`:''}</span></a>`).join('')}</section>`; }
 function matCard(){ const L=A.P.mat||[]; if(!L.length) return ''; return `<section class="card tight">${L.map(m=>`<a class="mat" href="${esc(m.u)}" target="_blank" rel="noopener"><span class="matic" aria-hidden="true">PDF</span><span><b>${esc(m.t)}</b>${m.d?`<span class="small muted">${esc(m.d)}</span>`:''}</span></a>`).join('')}</section>`; }
 const LIBK={podcast:['🎧','Podcast'],audiolibro:['📖','Audiolibro'],video:['▶','Video']};
@@ -696,7 +796,7 @@ function scrPiano(){ const d=A.P.pl?.d||[], hasC=(A.P.edu||[]).length||(A.P.edoc
     :`${d.length>1?`<div class="days" role="group" aria-label="Giorno">${d.map((x,i)=>`<button data-day="${i}" aria-pressed="${i===A.day}">${esc(x[0].slice(0,3))}</button>`).join('')}</div>`:''}
    <section class="card tight">${dayPlan(A.day)[1].map((m,i)=>mealHTML(m,A.day+'-'+i,Math.min(A.day,d.length-1))).join('')}</section>`;
   return `${top}${c8top}${view}${body}
-   <p class="small muted pvh">Tocca un alimento con ⇄ per scegliere tra le alternative del Dottore${d.length>1?'; con «⇅ Sposta» scambi un pasto con lo stesso pasto di un altro giorno':''}.</p>
+   <p class="small muted pvh">Tocca un alimento con ⇄ per scegliere tra le alternative del Dottore${d.length>1?'; con «⇅ Sposta» scambi un pasto con lo stesso pasto di un altro giorno':''}.</p>${sostCard()}
    ${changed?`<div class="row"><button class="btn ghost sm" data-plreset>Ripristina il piano del Dottore</button></div>`:''}
    ${A.P.pl?.note?noteHTML(A.P.pl.note):''}
    <p class="foot">Grammature a crudo e al netto degli scarti.</p>`; }
@@ -815,7 +915,7 @@ function scrVisite(){ const up=upcoming(), ms=A.P.ms||[], last=ms.at(-1), first=
    ${(A.P.past||[]).length?`<section class="card"><h3>Visite già fatte</h3>${A.P.past.map(v=>`<div class="small">${esc(new Date(v.d).toLocaleDateString('it-IT',{day:'numeric',month:'long',year:'numeric'}))} · ${esc(v.t)}</div>`).join('')}</section>`:''}`; }
 function scrIo(){ const C=A.P.ci, a=AMB(), mo=A.P.mind, q=(A.P.scr||[]).length, hd=hdOn();
   const go=(k,t,sub)=>`<div class="todo"><span><b>${t}</b><small>${sub}</small></span><button class="btn sm" data-go="${k}">Apri</button></div>`;
-  const tools=[mo?go('diario','Diario della fame','fame prima e dopo, emozioni, foto del pasto'):'',q?go('quest','Questionari',`${(A.P.scr||[]).filter(x=>!scrDone(x)).length||'nessuno'} da compilare`):'',hd?go('salute','La tua settimana','passi, sonno, attività da inviare'):'',ldOn()?go('ld',esc(A.P.ld.n||'Diario dello stile di vita'),`${Math.min(10,Math.max(7,+A.P.ld.len||10))} giorni, weekend compreso`):''].join('');
+  const tools=[mo?go('diario','Diario della fame','fame prima e dopo, emozioni, foto del pasto'):'',fpOn()?go('fp','Fuori programma','solo per te: resta su questo telefono'):'',q?go('quest','Questionari',`${(A.P.scr||[]).filter(x=>!scrDone(x)).length||'nessuno'} da compilare`):'',hd?go('salute','La tua settimana','passi, sonno, attività da inviare'):'',ldOn()?go('ld',esc(A.P.ld.n||'Diario dello stile di vita'),`${Math.min(10,Math.max(7,+A.P.ld.len||10))} giorni, weekend compreso`):''].join('');
   return `${head(`<div><div class="eyebrow">Le tue cose</div><h1>Io</h1></div>`)}
    ${tools?`<section class="card tight"><span class="eyebrow" style="padding-top:10px">Diario e compiti</span>${tools}</section>`:''}
    ${C&&ciSt().sent?ciCardApp():C?`<section class="card"><h2>Check-in della settimana</h2><p class="small muted">Da fare: lo trovi in <button class="linkb" data-tab="oggi">Oggi</button>.</p></section>`:''}
@@ -1162,9 +1262,9 @@ document.addEventListener('click',e=>{ const t=e.target.closest('[data-ld],[data
   LDM.msg=''; render(); window.scrollTo(0,y); },true);
 document.addEventListener('keydown',e=>{ if(e.key==='Enter'&&e.target.id==='ldpx'&&A.P?.ld){ e.preventDefault(); const b=$('[data-ld=addpm]'); if(b&&!b.disabled) b.click(); } });
 document.addEventListener('input',e=>{ const t=e.target; if((t.id==='ldpt'||t.id==='ldpx')&&A.P?.ld){ LDM[t.id.slice(2)]=t.value; return; } if(!t.dataset?.lf||!A.P?.ld) return; const d=ldDraft(ldPick()); d[t.dataset.lf]=t.value; });
-function render(){ if(!A.P) return; try{ thApply(); }catch(e){} if(A.dvOnly){ $('#root').innerHTML=`<main class="shell screen ldonly" id="main">${scrLd()}</main>`; return; } if(A.tab==='chiedi'){ A.tab='oggi'; A.chatOpen=true; } if(A.tab==='integr'){ A.tab='piano'; A.psub='integr'; } const scr=({oggi:scrOggi,piano:scrPiano,visite:scrVisite,io:scrIo,quest:scrQuest,diario:scrDiario,prenota:scrPrenota,salute:scrSalute,ld:ldOn()?scrLd:scrIo}[A.tab]||scrOggi)();
+function render(){ if(!A.P) return; try{ thApply(); }catch(e){} if(A.dvOnly){ $('#root').innerHTML=`<main class="shell screen ldonly" id="main">${scrLd()}</main>`; return; } if(A.tab==='chiedi'){ A.tab='oggi'; A.chatOpen=true; } if(A.tab==='integr'){ A.tab='piano'; A.psub='integr'; } const scr=({oggi:scrOggi,piano:scrPiano,visite:scrVisite,io:scrIo,quest:scrQuest,diario:scrDiario,fp:fpOn()?scrFp:scrIo,prenota:scrPrenota,salute:scrSalute,ld:ldOn()?scrLd:scrIo}[A.tab]||scrOggi)();
   $('#root').innerHTML=`<main class="shell screen" id="main">${scr}${A.P.demo&&(A.tab==='oggi'||A.tab==='io')?`<section class="card"><span class="eyebrow">Questa è un'app di esempio</span><p class="small">Con il link personale del Dottore qui trovi il tuo piano, le tue visite e i tuoi integratori.</p><div class="row"><button class="btn" id="tolock">Ho un link o un codice</button></div></section>`:''}</main>
-   <div class="tabs"><nav aria-label="Sezioni">${[['oggi','Oggi'],['piano','Piano'],['visite','Percorso'],['io','Io']].map(([k,l])=>`<button data-tab="${k}"${A.tab===k||(k==='visite'&&A.tab==='prenota')||(k==='io'&&/^(diario|quest|salute|ld)$/.test(A.tab))?' aria-current="page"':''}>${ICON[k]}<span>${l}</span></button>`).join('')}</nav></div>
+   <div class="tabs"><nav aria-label="Sezioni">${[['oggi','Oggi'],['piano','Piano'],['visite','Percorso'],['io','Io']].map(([k,l])=>`<button data-tab="${k}"${A.tab===k||(k==='visite'&&A.tab==='prenota')||(k==='io'&&/^(diario|quest|salute|ld|fp)$/.test(A.tab))?' aria-current="page"':''}>${ICON[k]}<span>${l}</span></button>`).join('')}</nav></div>
    ${chatOn()&&!A.chatOpen?`<button class="fab" data-chat="open" aria-label="Apri l'assistente">${ICON.chiedi}</button>`:''}${chatOn()&&A.chatOpen?chatSheet():''}${A.sw?swSheet():''}${A.mv?mvSheet():''}`;
   if(A.chatOpen) setTimeout(()=>{ const c=$('#chat'); if(c) c.scrollTop=c.scrollHeight; },10); if(A.tab==='diario') phFill(); }
 
