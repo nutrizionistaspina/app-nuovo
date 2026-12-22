@@ -156,7 +156,7 @@ textarea.code{width:100%;min-height:90px;border:1px solid var(--line);border-rad
 .mh{display:flex;align-items:baseline;gap:10px}.mh .mname{flex:1}.mh .mtime{min-width:44px;font-size:14px}
 .altb{border:0;background:transparent;color:var(--brand);font-weight:700;font-size:13.5px;padding:2px 0}
 .optc{display:flex;flex-wrap:wrap;gap:6px;padding-left:54px}.optc button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px;font-size:13px;white-space:nowrap;min-height:30px}
-.meal2.nt .optc,.meal2.nt .mlist{padding-left:0}.meal2.nt .mh{gap:0}.meal2 .mh{flex-wrap:wrap}.mlist li{min-width:0;overflow-wrap:anywhere}.optc button[aria-pressed="true"]{border-color:var(--brand);color:var(--brand);font-weight:700}
+.meal2.nt .optc,.meal2.nt .mlist{padding-left:0}.meal2.nt .mh{gap:0}.meal2 .mh{flex-wrap:wrap}.mlist li{min-width:0;overflow-wrap:anywhere}.optc button[aria-pressed="true"]{border-color:var(--brand);color:var(--brand);font-weight:700}.optc button{max-width:100%;white-space:normal;text-align:center}
 .mlist{list-style:none;margin:0;padding:0 0 0 54px;display:flex;flex-direction:column;gap:3px;font-size:15.5px}.mlist .alts{display:block;font-size:14px;color:var(--muted)}
 .ojwrap{border-radius:22px;padding:2px 0;background:linear-gradient(180deg,color-mix(in srgb,var(--oj,transparent) 13%,transparent),color-mix(in srgb,var(--mood,transparent) 7%,transparent) 420px,transparent);transition:background .6s}
 .ojwrap .card{border-color:color-mix(in srgb,var(--oj,var(--line)) 22%,var(--line))}.ojwrap .eyebrow{color:color-mix(in srgb,var(--oj,var(--brand)) 75%,var(--ink))}
@@ -404,7 +404,7 @@ const swDK=(day,label,main)=>`${day}|${norm(label)}|${norm(bare(main))}`, swAK=(
 function swIdx(day,label,sl){ const o=swGet(); const v=o[swDK(day,label,sl[0])]??o[swAK(label,sl[0])]; return v!=null&&v<sl.length?v:0; }
 function mealHTML(m,key,day){ const [label,time,groups]=m; key=key||label; day=day??A.day; const oi=Math.min(A.opt[key]||0,groups.length-1), g=groups[oi]||[];
   return `<div class="meal2${time?'':' nt'}"><div class="mh">${time?`<span class="mtime">${esc(time)}</span>`:''}<b class="mname">${esc(label)}</b>${m[3]!=null?`<small class="mvwas">da ${esc(((A.P.pl?.d||[])[m[3]]||[''])[0].toLowerCase())}</small>`:''}${A.tab==='piano'&&(A.P.pl?.d||[]).length>1?`<button class="mvb" data-mv="${day}|${esc(label)}" aria-label="Sposta ${esc(label)} in un altro giorno">⇅ Sposta</button>`:''}</div>
-   ${groups.length>1?`<div class="optc" role="group" aria-label="Opzioni">${groups.map((_,i)=>`<button data-opt="${esc(key)}" data-v="${i}" aria-pressed="${i===oi}">Opzione ${i+1}</button>`).join('')}</div>`:''}
+   ${groups.length>1?`<div class="optc" role="group" aria-label="${optLab(m,0)?'Versioni del pasto':'Opzioni'}">${groups.map((_,i)=>{ const lb=optLab(m,i); return `<button data-opt="${esc(key)}" data-v="${i}" aria-pressed="${i===oi}"${lb?` aria-label="Opzione ${i+1}: ${esc(lb)}"`:''}>${lb?esc(lb):`Opzione ${i+1}`}</button>`; }).join('')}</div>`:''}
    <ul class="mlist">${g.map((sl,si)=>{ const ix=swIdx(day,label,sl), rk=`${key}|${oi}|${si}`; if(sl.length>1) A.swReg[rk]={day,label,sl};
      return sl.length>1?`<li class="${c8Cls(sl[ix]).trim()}"><button class="swb${ix?' on':''}" data-sw="${esc(rk)}" aria-label="Sostituisci ${esc(bare(sl[ix]))}">${itemH(sl[ix])}<i aria-hidden="true">⇄</i></button>${ix?`<small class="swwas">al posto di ${esc(bare(sl[0]))}</small>`:''}<small class="alts">oppure: ${sl.filter((_,j)=>j!==ix).map(x=>esc(bare(x))).join(' · ')}</small>${c8Line(sl[ix])}</li>`:`<li class="${c8Cls(sl[0]).trim()}">${itemH(sl[0])}${c8Line(sl[0])}</li>`; }).join('')}</ul>${m[4]?`<p class="mnote"><b>Nota</b> ${esc(m[4])}</p>`:''}</div>`; }
 function swSheet(){ const r=A.swReg[A.sw]; if(!r) return ''; const o=swGet(), ix=swIdx(r.day,r.label,r.sl), all=o[swAK(r.label,r.sl[0])]!=null&&o[swDK(r.day,r.label,r.sl[0])]==null, n=r.sl.length;
@@ -425,7 +425,8 @@ const mvGet=()=>{ try{ return JSON.parse(LS.get(mvKey())||'{}')||{}; }catch(e){ 
 const mvSave=o=>{ LS.set(mvKey(),JSON.stringify(o)); swReport(); };
 function mvSrc(i,label){ const v=mvGet()[i+'|'+norm(label)]; return v==null?i:+v; }
 const dayPlan=i=>{ const d=A.P.pl?.d||[]; if(!d.length) return null; i=Math.min(i,d.length-1); const dp=d[i];
-  return [dp[0],dp[1].map(m=>{ const s=mvSrc(i,m[0]); if(s===i||!d[s]) return m; const sm=d[s][1].find(x=>norm(x[0])===norm(m[0])); return sm?[m[0],m[1],sm[2],s,sm[4]]:m; })]; };
+  return [dp[0],dp[1].map(m=>{ const s=mvSrc(i,m[0]); if(s===i||!d[s]) return m; const sm=d[s][1].find(x=>norm(x[0])===norm(m[0])); return sm?[m[0],m[1],sm[2],s,sm[4],sm[5]]:m; })]; };
+const optLab=(m,i)=>{ const L=Array.isArray(m&&m[5])?m[5]:null; const t=L&&L[i]; return typeof t==='string'&&t.trim()?t.trim().slice(0,40):''; };
 function mvSwap(i,j,label){ const o=mvGet(), L=norm(label), a=mvSrc(i,label), b=mvSrc(j,label); const put=(k,v,self)=>{ if(v===self) delete o[k+'|'+L]; else o[k+'|'+L]=v; }; put(i,b,i); put(j,a,j); mvSave(o); }
 function mvSheet(){ const r=A.mv; if(!r) return ''; const d=A.P.pl?.d||[], cur=mvSrc(r.day,r.label);
   const sum=g=>((g||[])[0]||[]).map(sl=>bare(sl[0]).replace(/\s+\d.*$/,'')).slice(0,4).join(', ');
@@ -1180,7 +1181,7 @@ function answer(q){ const n=norm(q), up=upcoming(), next=up[0];
     return {t:'Questo alimento non è nel tuo piano: per sostituzioni diverse da quelle indicate chiedi al Dottore.',wa:wa(`Buongiorno, avrei una domanda sul piano: ${q}`)}; }
   if(meal||/mangio|mangiare oggi|menu|menù|cosa .*oggi/.test(n)){ const di=/domani/.test(n)?((new Date().getDay())%7):(new Date().getDay()+6)%7, dp=dayPlan(di); if(dp){ const ms=meal?dp[1].filter(m=>norm(m[0]).includes(meal[0])):dp[1];
       if(ms.length){ const withAlt=ms.flatMap(m=>m[2].flat()).find(sl=>sl.length>1);
-        return {t:ms.map(m=>`${m[0]}${m[1]?' ('+m[1]+')':''}:\n`+m[2].map((g,gi)=>(m[2].length>1?`Opzione ${gi+1}: `:'')+g.map(sl=>sl[0]+(sl.length>1?` (o ${sl.length-1} alternativ${sl.length>2?'e':'a'})`:'')).join(', ')).join('\n')).join('\n\n')
+        return {t:ms.map(m=>`${m[0]}${m[1]?' ('+m[1]+')':''}:\n`+m[2].map((g,gi)=>(m[2].length>1?`${optLab(m,gi)||'Opzione '+(gi+1)}: `:'')+g.map(sl=>sl[0]+(sl.length>1?` (o ${sl.length-1} alternativ${sl.length>2?'e':'a'})`:'')).join(', ')).join('\n')).join('\n\n')
           +(withAlt?`\n\nPer vedere le alternative chiedi, per esempio: «alternative a ${clean1(withAlt[0]).split(' ')[0].toLowerCase()}».`:'')}; } } }
   const sups=A.P.sup||[], sh=sups.find(s=>norm(s.n).split(/\s+/).some(w=>w.length>3&&n.includes(w)));
   if(/integrator|vitamin|magnesio|omega|probiotic|prendo|assumere/.test(n)||sh){ const list=sh?[sh]:sups; if(list.length) return {t:list.map(s=>`${s.n}: ${[s.d,s.w&&('quando: '+s.w),s.pr&&('prodotto indicato: '+s.pr.n)].filter(Boolean).join(', ')}.`).join('\n')+(sh?'':'\nPer integratori diversi da questi chiedi prima al Dottore.')}; }
