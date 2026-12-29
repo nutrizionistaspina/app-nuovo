@@ -1,0 +1,4 @@
+Lettura dei codici a barre (solo sui telefoni che non la fanno da soli).
+- zxing-wasm 3.1.9, reader (MIT, Copyright (c) 2023 Ze-Zheng Wu): https://github.com/Sec-ant/zxing-wasm
+- contiene ZXing-C++ (Apache License 2.0, autori di ZXing-C++): https://github.com/zxing-cpp/zxing-cpp
+File non modificati. L'immagine della fotocamera resta sul telefono.
